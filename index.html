@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="keywords" content="ماين كرافت, كلاسيك, ريدستون, بلوك, كود, العاب, سفيان العمودي">
+    <meta name="description" content="موقع سفيان العمودي. استكشف عالم ماين كرافت الكلاسيكي ومشاريع البرمجة المتقدمة.">
+    
+    <title>سفيان العمودي - الصفحة الرئيسية (ماين كرافت كلاسيك)</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        /* الألوان الرئيسية للستايل المحايد/العصري (معدلة قليلاً لدمج الأحمر والأزرق) */
+        :root {
+            --bg-color: #f4f7f9;
+            --container-bg: #ffffff;
+            --text-color: #333333;
+            --primary-accent: #007bff; /* 🔵 الأزرق: للاستكشاف والروابط */
+            --secondary-accent: #dc3545; /* 🔴 الأحمر: للطين الأحمر والقوة */
+            --border-color: #e9ecef;
+            --font-main: 'Tajawal', sans-serif;
+            --footer-bg: #343a40; 
+            --footer-text: #f8f9fa; 
+            --subtle-text: #adb5bd; 
+        }
+
+        /* الخلفية والستايل العام */
+        body { 
+            font-family: var(--font-main); 
+            color: var(--text-color); 
+            background-color: var(--bg-color);
+            min-height: 100vh;
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            padding: 0; 
+        }
+
+        /* حاوية المحتوى الرئيسية */
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            z-index: 10;
+            background-color: var(--container-bg);
+            padding: 40px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            flex-grow: 1;
+        }
+
+        /* الشريط العلوي (Header) */
+        .header-bar {
+            width: 100%;
+            max-width: 1200px;
+            background-color: var(--container-bg);
+            padding: 15px 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .header-title { font-size: 1.8em; color: var(--primary-accent); font-weight: 700; }
+        .header-nav { display: flex; gap: 25px; }
+        .header-nav a { color: var(--text-color); text-decoration: none; font-weight: 400; padding: 5px 0; transition: color 0.3s, border-bottom 0.3s; position: relative; }
+        .header-nav a:hover { color: var(--primary-accent); border-bottom: 2px solid var(--primary-accent); }
+        
+        /* باقي ستايلات المحتوى */
+        .top-section { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 50px; }
+        .about-column, .updates-column { flex: 1; padding: 30px; border-radius: 8px; background-color: var(--container-bg); border: 1px solid var(--border-color); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); }
+        .about-column h2, .updates-column h2 { color: var(--primary-accent); margin-bottom: 20px; font-size: 2em; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        .about-column p, .updates-column ul li { color: var(--text-color); line-height: 1.8; }
+        .updates-column ul { list-style: none; padding-right: 0; }
+        .updates-column ul li { margin-bottom: 12px; padding: 8px; border-bottom: 1px dashed var(--border-color); }
+        .updates-column ul li strong { color: var(--secondary-accent); }
+        .updates-column a { color: var(--primary-accent); text-decoration: none; font-weight: bold; }
+        .separator-line { width: 100%; height: 1px; background-color: var(--border-color); margin: 40px 0; }
+        .video-section { display: flex; gap: 40px; align-items: flex-start; margin-bottom: 40px; }
+        .minecraft-image-container { flex: 2; height: 350px; overflow: hidden; border-radius: 8px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15); transition: transform 0.3s; }
+        .minecraft-image-container:hover { transform: translateY(-5px); }
+        .minecraft-image-container img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+        .minecraft-description { flex: 1; padding: 25px; background-color: var(--bg-color); border: 1px solid var(--border-color); border-radius: 8px; }
+        .minecraft-description h3 { color: var(--secondary-accent); font-size: 1.8em; margin-bottom: 10px; }
+        .minecraft-description p { color: var(--text-color); line-height: 1.6; }
+        .action-button { display: block; width: fit-content; padding: 15px 30px; margin: 0 auto 50px auto; background-color: var(--secondary-accent); /* 🔴 الأحمر */ color: white; font-size: 1.2em; font-weight: bold; text-align: center; text-decoration: none; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 8px 15px rgba(220, 53, 69, 0.3); }
+        .action-button:hover { background-color: #a71d2a; box-shadow: 0 10px 20px rgba(220, 53, 69, 0.5); transform: translateY(-2px); }
+
+        /* ستايلات التذييل (مُبقية على الشكل الأصلي مع تعديلات بسيطة) */
+        footer {
+            width: 100%;
+            background-color: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 40px 20px;
+            margin-top: auto;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.15);
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            min-width: 200px; 
+        }
+        .footer-column h4 {
+            color: var(--primary-accent);
+            border-bottom: 2px solid var(--subtle-text);
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 1.8em;
+        }
+        .social-links a {
+            color: var(--footer-text);
+            text-decoration: none;
+            transition: color 0.3s, transform 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5px;
+            border-radius: 50%;
+        }
+        .social-links a:hover {
+            color: var(--primary-accent);
+            transform: scale(1.1);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        .social-links .camera-icon-link {
+            color: #ffcc00;
+        }
+        .social-links .camera-icon-link:hover {
+            color: #ff9900;
+        }
+        .privacy-and-creator {
+            color: var(--subtle-text);
+            font-size: 0.9em;
+        }
+        .privacy-and-creator p { margin: 5px 0; }
+        .privacy-and-creator .privacy-text { font-weight: 300; font-size: 1.1em;}
+        .email-form-container { display: flex; flex-direction: column; gap: 10px; }
+        #email-input { padding: 10px; border: none; border-radius: 5px; background-color: #495057; color: white; outline: none; }
+        #email-submit-button, .rate-button { padding: 10px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: background-color 0.3s; }
+        #email-submit-button { background-color: var(--secondary-accent); color: white; }
+        #email-submit-button:hover { background-color: #1e7e34; }
+        .rate-button { background-color: var(--primary-accent); color: white; text-align: center; text-decoration: none; display: block; }
+        .rate-button:hover { background-color: #0056b3; }
+
+
+        /* مودال (النافذة المنبثقة) - لم يتم تغييرها */
+        .modal { display: none; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.95); padding-top: 20px; backdrop-filter: blur(5px); }
+        .modal-content-gallery { margin: 5% auto; display: block; width: 90%; max-width: 900px; background: #222; padding: 20px; border-radius: 10px; box-shadow: 0 0 30px rgba(255, 255, 255, 0.2); position: relative; }
+        .modal-content-gallery h3 { color: var(--primary-accent); margin-bottom: 20px; font-size: 1.8em; text-align: center; }
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+        .gallery img { width: 100%; height: auto; border-radius: 5px; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; object-fit: cover; }
+        .gallery img:hover { transform: scale(1.05); box-shadow: 0 0 15px var(--primary-accent); }
+        .close-button { position: absolute; top: 10px; right: 25px; color: #fff; font-size: 35px; font-weight: bold; transition: 0.3s; cursor: pointer; }
+        .close-button:hover, .close-button:focus { color: #ccc; text-decoration: none; }
+
+
+        /* 🔴 ستايلات قائمة الهامبرغر الجديدة (MOBILE MENU) 🔴 */
+        
+        /* تصميم زر الهامبرغر والأشرطة */
+        .menu-toggle {
+            display: none; /* إخفاء افتراضي في شاشات سطح المكتب */
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 10px;
+            position: relative;
+            z-index: 1000;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: var(--text-color); /* لون الأشرطة */
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* ---------------------------------
+        * استعلامات الوسائط لتفعيل الـ Hamburger Menu
+        * ---------------------------------
+        */
+        @media (max-width: 850px) {
+            /* 1. إظهار زر الهامبرغر وإخفاء القائمة الأصلية على الجوال */
+            .menu-toggle {
+                display: block; /* إظهار زر الهامبرغر */
+            }
+
+            .header-bar {
+                /* إعادته إلى الوضع الأفقي ليكون الشعار والزر بجانب بعض */
+                flex-direction: row; 
+            }
+            
+            /* 2. تحويل القائمة إلى وضع شاشة كاملة جانبية */
+            .header-nav {
+                display: flex; 
+                flex-direction: column; /* جعل الروابط عمودية */
+                position: fixed; /* تثبيت القائمة على الشاشة */
+                top: 0;
+                right: 0;
+                height: 100%;
+                width: 70%;
+                max-width: 300px;
+                background-color: var(--footer-bg); /* خلفية داكنة للقائمة */
+                padding-top: 80px;
+                z-index: 999;
+                
+                /* إخفاء القائمة خارج الشاشة افتراضياً */
+                transform: translateX(100%); 
+                transition: transform 0.3s ease-in-out;
+                margin-top: 0; 
+            }
+
+            .header-nav a {
+                padding: 15px 20px;
+                border-bottom: 1px solid #444; /* خط فاصل بين الروابط */
+                color: var(--footer-text); /* لون النص فاتح ليتناسب مع الخلفية الداكنة */
+            }
+
+            /* 3. الحالة التي تظهر فيها القائمة */
+            .header-nav[data-visible="true"] {
+                transform: translateX(0); /* سحب القائمة لداخل الشاشة */
+            }
+
+            /* تعديلات استجابة الهاتف الأساسية (من الكود الأصلي) */
+            .top-section { flex-direction: column; }
+            .video-section { flex-direction: column; }
+            .minecraft-image-container { height: 250px; }
+            .action-button { width: 80%; }
+            .footer-content { flex-direction: column; align-items: center; text-align: center; }
+            .footer-column { min-width: 100%; align-items: center; }
+        }
+
+        /* كود للهواتف الصغيرة (Mobile Phones) من طلبك */
+        @media screen and (max-width: 600px) {
+            .header img {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="header-bar">
+        <div class="header-title">
+            سفيان العمودي
+        </div>
+
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        
+        <nav class="header-nav" id="main-nav" data-visible="false">
+            <a href="#about-section">عنانا </a>
+            <a href="#updates-section">تحديثات</a>
+            <a href="soufiane_alamoudi_creator.html">عن المنشئ</a>
+        </nav>
+    </header>
+    
+    <div class="main-container">
+        
+        <div class="top-section">
+            <div class="about-column" id="about-section">
+                <h2>👤 التعريف بسفيان العمودي</h2>
+                <p>
+                    مرحباً بكم. سفيان العمودي هو مطور ويب وشخصية مؤثرة في مجالات تكنولوجيا المعلومات والألعاب. نركز على إنشاء مشاريع تجمع بين الإبداع التقني، مثل أدوات البرمجة الأمنية، والشغف بعوالم الألعاب التفاعلية.
+                </p>
+                <p style="margin-top: 15px; color: var(--primary-accent); font-weight: bold;">
+                    هدفنا: دمج التقنية المتقدمة مع المحتوى الترفيهي لتقديم تجربة فريدة.
+                </p>
+            </div>
+            
+            <div class="updates-column" id="updates-section">
+                <h2>📢 التحديثات الأخيرة والتواصل</h2>
+                <ul>
+                    <li><strong>التحديث:</strong> تحديث الواجهة الرئيسية للموقع (هذه الصفحة).</li>
+                    <li><strong>المشروع:</strong> تم إطلاق مرحلة الاختبار لنظام تحديات الأمان السيبراني.</li>
+                    <li>
+                        <strong>للتواصل:</strong> 
+                        <a href="mailto:soufiane@example.com">soufiane@example.com</a>
+                    </li>
+                    <li><strong>ملاحظة:</strong> نرحب بالتعاون في مشاريع تطوير الألعاب والبرمجة.</li>
+                </ul>
+            </div>
+            
+        </div>
+        
+        <div class="separator-line"></div>
+
+        <div class="video-section">
+            <div class="minecraft-image-container">
+                <img src="https://play-lh.googleusercontent.com/qEBfzfvdMmqo1N3KM56PLZbL40kNUy0_SyJDpCa2cemhaARNMUON0bQIBR7NNEYqmQ=w526-h296-rw" alt="صورة عالية الجودة لمنظر طبيعي في ماين كرافت">
+            </div>
+
+            <div class="minecraft-description">
+                <h3>⛏️ المشاريع الخاصة بعالم ماين كرافت</h3>
+                <p>
+                    نستعرض هنا المشاريع والتطويرات الخاصة التي قمنا بتطبيقها داخل عالمنا في ماين كرافت. يركز هذا الجزء على الأنظمة المتقدمة، سواء كانت تحديات هندسية معقدة أو أدوات مخصصة للعبة.
+                </p>
+                <p style="margin-top: 15px; color: var(--primary-accent);">
+                    **اكتشف:** يمكنك الانضمام إلى المجتمع الخاص بنا عبر رابط التواصل أعلاه.
+                </p>
+            </div>
+        </div>
+
+        <a href="VIRUS_LOCKED_FINAL.html" class="action-button">
+            تعرف أكثر عن ماين كرافت والتحدي! 🚀
+        </a>
+
+    </div>
+    
+    <footer>
+        <div class="footer-content">
+            
+            <div class="footer-column">
+                <h4>🔗 تابعنا وشاهد معرض الصور</h4>
+                <div class="social-links">
+                    
+                    <a href="#" onclick="showMinecraftGallery(); return false;" class="camera-icon-link" title="شاهد معرض صور ماين كرافت">
+                        📸
+                    </a>
+                    
+                    <a href="minecraft-definitions.html" aria-label="minecraft-definitions.html">📘</a>
+                    <a href="#" aria-label="TikTok">🎵</a>
+                </div>
+            </div>
+
+            <div class="footer-column privacy-and-creator">
+                <h4>حقوق الموقع</h4>
+                <p class="privacy-text">
+                    <span style="font-weight: 700;">S</span> شروط الخصوصية والأحكام
+                </p>
+                <p>
+                    © 2025 سفيان العمودي المنشئ
+                </p>
+                <a href="rate_us.html" class="rate-button">
+                    ⭐️ تقييم الموقع (1-5 نجوم)
+                </a>
+            </div>
+
+            <div class="footer-column">
+                <h4>اشترك معنا</h4>
+                <form id="email-subscription-form">
+                    <input type="email" id="email-input" placeholder="اكتب جيميل..." required>
+                    <button type="submit" id="email-submit-button">اشتراك</button>
+                </form>
+            </div>
+
+        </div>
+    </footer>
+
+    <div id="minecraftGalleryModal" class="modal">
+        <div class="modal-content-gallery">
+            <span class="close-button" onclick="closeMinecraftGallery()">×</span>
+            <h3>✨ معرض صور ماين كرافت الطبيعية ✨</h3>
+            <div class="gallery">
+            </div>
+        </div>
+    </div>
+    
+    <a href="#" style="position: fixed; bottom: 20px; right: 20px; background-color: var(--primary-accent); color: white; padding: 10px 15px; border-radius: 50%; text-decoration: none; font-size: 1.5em; box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
+        ⬆️
+    </a>
+
+<script>
+    // ====================================
+    // === JavaScript لمنطق Footer ===
+    // ====================================
+
+    // 1. منطق اشتراك الإيميل عند الضغط على Enter
+    document.getElementById('email-subscription-form').addEventListener('submit', function(e) {
+        e.preventDefault(); 
+        const emailInput = document.getElementById('email-input');
+        const email = emailInput.value.trim();
+        
+        if (email && email.toLowerCase().endsWith('@gmail.com')) {
+            alert(`✅ تم الاشتراك بنجاح! شكراً لك يا ${email}`);
+            emailInput.value = '';
+        } else {
+            alert('❌ يرجى إدخال بريد Gmail صحيح (يجب أن ينتهي بـ @gmail.com).');
+        }
+    });
+
+    // ====================================
+    // === منطق قائمة الهامبرغر (الجديد) ===
+    // ====================================
+    const navToggle = document.querySelector('.menu-toggle');
+    const mainNav = document.querySelector('.header-nav'); // لاحظ أننا استخدمنا .header-nav
+
+    navToggle.addEventListener('click', () => {
+        // التحقق من حالة القائمة (مخفية أم ظاهرة)
+        const isVisible = mainNav.getAttribute('data-visible') === "true";
+        
+        // تغيير حالة القائمة والزر
+        if (isVisible) {
+            mainNav.setAttribute('data-visible', "false");
+            navToggle.setAttribute('aria-expanded', "false");
+        } else {
+            mainNav.setAttribute('data-visible', "true");
+            navToggle.setAttribute('aria-expanded', "true");
+        }
+    });
+
+    // ====================================
+    // === منطق معرض صور ماين كرافت (القديم) ===
+    // ====================================
+    
+    // مجموعة من روابط صور ماين كرافت (عشوائية) - صور فعلية عالية الجودة
+    const minecraftImages = [
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRltMu7MJPQ8uh1IPktXjGyGG4aeuTc_VWAfA&s",
+        "https://aitnews.com/wp-content/uploads/2021/05/apps.608.13510798887677013.5c7792f0-b887-4250-8c4e-4617af9c4509-1.jpg", 
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSk_6vIWZ6uNsAt7kfQ_qOFxwD7NMkElgr--A&s",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8HZlKsm0znq5wg2E-1Vq0-7g7z91vzDfb3A&s",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9yiN-YjjoMmLqiUP5Uqyyx4xNSm8vP0cN6Q&s",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7cH4cR5XMoq058BeZRwZt1M--fUIevZekNw&s",
+        "https://pm1.aminoapps.com/6517/086ea8c6ce3635e910695cc5d2782c2d4b5043df_hq.jpg",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR2W4xffVrcGaNOCs8YcpCFgcGfIuFQFuif4Q&s"
+    ];
+
+    const galleryModal = document.getElementById('minecraftGalleryModal');
+    const galleryContainer = galleryModal.querySelector('.gallery');
+
+    // دالة إنشاء الصور في المعرض
+    function renderGallery() {
+        galleryContainer.innerHTML = '';
+        minecraftImages.forEach((src, index) => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = `Minecraft Forest Landscape ${index + 1}`;
+            galleryContainer.appendChild(img);
+        });
+    }
+
+    // دالة إظهار النافذة المنبثقة عند النقر على أيقونة الكاميرا
+    function showMinecraftGallery() {
+        renderGallery();
+        galleryModal.style.display = 'block';
+    }
+
+    // دالة إغلاق النافذة المنبثقة
+    function closeMinecraftGallery() {
+        galleryModal.style.display = 'none';
+    }
+
+    // إغلاق النافذة عند النقر خارج المحتوى (على الخلفية الداكنة)
+    galleryModal.addEventListener('click', (e) => {
+        if (e.target === galleryModal) {
+            closeMinecraftGallery();
+        }
+    });
+</script>
+</body>
+</html>

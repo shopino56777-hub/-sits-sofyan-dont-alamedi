@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سفيان العمودي | استكشاف ماين كرافت</title>
+    
+    <style>
+        /* (الستايلات تبقى كما هي لضمان التصميم الأسطوري المطور) */
+        
+        :root {
+            --bg-dark: #0a0a0e; 
+            --text-light: #e0e0e0; 
+            --primary-neon: #00ffff; 
+            --secondary-neon: #39ff14; 
+            --card-bg: #1a1a20; 
+            --accent-red: #ff3366; 
+            --font-main: 'Tajawal', sans-serif; 
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: var(--font-main); 
+            color: var(--text-light); 
+            background-color: var(--bg-dark);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        .main-content-wrapper {
+            width: 100%;
+            max-width: 1200px; 
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* ================================================= */
+        /* === العنوان الرئيسي وزر الرجوع === */
+        /* ================================================= */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--primary-neon);
+        }
+
+        .page-header h1 {
+            font-size: 3em;
+            color: var(--secondary-neon);
+            text-shadow: 0 0 10px var(--secondary-neon);
+            font-weight: 900;
+        }
+
+        .back-button {
+            padding: 12px 25px;
+            background-color: var(--primary-neon);
+            color: var(--bg-dark);
+            font-size: 1.1em;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px; 
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 15px var(--primary-neon);
+        }
+
+        .back-button:hover {
+            background-color: var(--text-light);
+            box-shadow: 0 0 20px var(--primary-neon), 0 0 30px var(--primary-neon);
+            transform: scale(1.05);
+        }
+
+        /* ================================================= */
+        /* === أقسام التعريفات (Definition Cards) === */
+        /* ================================================= */
+        .definitions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); 
+            gap: 40px;
+        }
+
+        .definition-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--primary-neon);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+            transition: transform 0.4s, box-shadow 0.4s;
+            /* مخفي افتراضيا، سيتم عرضه باستخدام JS */
+            display: none; 
+        }
+        
+        .definition-card.visible {
+            display: block; 
+        }
+
+        .definition-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0, 255, 255, 0.6);
+        }
+
+        .card-image-container {
+            height: 250px; 
+            overflow: hidden;
+            border-bottom: 3px solid var(--primary-neon);
+        }
+        
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            transition: transform 0.6s;
+        }
+        
+        .definition-card:hover .card-image-container img {
+            transform: scale(1.08); 
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-content h3 {
+            color: var(--secondary-neon);
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--secondary-neon);
+            padding-bottom: 5px;
+        }
+
+        .card-content p {
+            font-size: 1em;
+            color: var(--text-light);
+        }
+        
+        .card-content .emphasis {
+            color: var(--accent-red);
+            font-weight: 700;
+            margin-top: 10px;
+            display: block;
+        }
+
+        /* زر "المزيد" الجديد */
+        #loadMoreButton {
+            display: block;
+            width: 300px;
+            margin: 40px auto;
+            padding: 15px 30px;
+            background-color: var(--secondary-neon);
+            color: var(--bg-dark);
+            font-size: 1.2em;
+            font-weight: 700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            box-shadow: 0 0 15px var(--secondary-neon);
+            transition: background-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+
+        #loadMoreButton:hover {
+            background-color: #5eff44;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px var(--secondary-neon);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            .page-header h1 {
+                font-size: 2em;
+            }
+            .definitions-grid {
+                grid-template-columns: 1fr;
+            }
+            #loadMoreButton {
+                width: 90%;
+            }
+        }
+        /* هذا التصميم هو للأجهزة الكبيرة (الكمبيوتر المحمول/اللابتوب) */
+body {
+  font-size: 18px;
+}
+
+/* --- هنا تبدأ استعلامات الهواتف والتابلت --- */
+
+/* كود للأجهزة اللوحية (Tablet) أو الشاشات المتوسطة */
+@media screen and (max-width: 900px) {
+  .sidebar {
+    /* مثال: إخفاء الشريط الجانبي في التابلت */
+    display: none;
+  }
+  body {
+    font-size: 16px;
+  }
+}
+
+/* كود للهواتف الصغيرة (Mobile Phones) */
+@media screen and (max-width: 600px) {
+  .header img {
+    /* مثال: تصغير حجم الصورة في الهواتف */
+    width: 100%;
+  }
+  .main-content {
+    /* مثال: تحويل الأعمدة إلى صفوف متتالية */
+    flex-direction: column;
+  }
+}
+    </style>
+</head>
+<body>
+
+    <div class="main-content-wrapper">
+        
+        <header class="page-header">
+            <h1>📜 سجل تعريفات ماين كرافت المتقدمة</h1>
+            <a href="index.html" class="back-button">
+                ← العودة للنظام الرئيسي
+            </a>
+        </header>
+
+        <section class="definitions-grid" id="definitionsGrid">
+            </section>
+
+        <button id="loadMoreButton" style="display: none;">
+            المزيد من التعريفات (تحميل الدفعة التالية)
+        </button>
+        
+    </div>
+
+    <footer>
+        <p>جميع البيانات المعروضة تخص المشاريع الداخلية للنظام السيبراني لسفيان العمودي.</p>
+    </footer>
+
+    <script>
+        // ===============================================
+        // === 2. بيانات التعريفات (باستخدام روابطك) ===
+        // ===============================================
+        const allDefinitions = [
+            // ملاحظة: تم إصلاح الروابط التي لم تكن كاملة قدر الإمكان
+            
+            { title: "المدخل السري الآلي", desc: "آلية ريدستون معقدة تُخفي المداخل والمخارج للقواعد الأمنية، وتفتح فقط عبر إشارة مشفرة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXFlxEqjqFx37wQvLPLkl8xsbTF0nZf7PLXw&s", tag: "ريدستون مُعقد" },
+            { title: "مزرعة الـ Wither Skeleton", desc: "منظومة آلية ضخمة في النذر لجمع رؤوس هياكل الـ Wither بكفاءة عالية، ضرورية لاستدعاء الزعيم.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWNbs1RSrrGR8MyL65Ky6HbbiXZIsNMjqrjw&s", tag: "مزرعة ضخمة" },
+            { title: "تصميم القلعة العميقة (Deep Fortress)", desc: "نموذج معماري لقاعدة محمية تحت الأرض تستخدم كتل الـ Deepslate لتحمل الانفجارات.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQndhmBJz5gTCY6NhLaKFCURQR-nqcOErlt7A&s"},
+            { title: "السكك الحديدية المتقدمة", desc: "نظام نقل واسع النطاق يعتمد على تسريع العربات بالريدستون لتقليل زمن السفر بين القواعد البعيدة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRsVZYn-Tz0hB6T9U7YrfF1i8vfr3ixmVCNA&s", tag: "نقل آلي" },
+            { title: "الوحش الجليدي (Ice Spikes Creeper)", desc: "كائن يظهر في بيئات الثلج المتجمد، انفجاره لا يدمر الكتل بل يحولها إلى مكعبات ثلجية لعرقلة الحركة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGX_HZ86VzUAOoaFxLS5J96dLhv3cZWi7nWg&s", tag: "تهديد بيئي" },
+            { title: "المصيدة الحيوية (Trap System)", desc: "شبكة من أجهزة الاستشعار والموزعات تستخدم للتحكم في تدفق الكائنات الحية داخل وخارج المنطقة الآمنة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQSvWVLkGRdNVqHjSe2n7IGMYCnCLKYHrMF8Q&s", tag: "دفاع ذاتي" },
+            // =====================================
+            // المزيد من التعريفات التي أرسلتها (الدفعة الثانية وما بعدها)
+            // =====================================
+            
+            { title: "الواحة المخفية", desc: "منطقة خصبة في قلب بيئة قاحلة، يتم الوصول إليها عبر ألغاز معقدة ومحمية بآليات.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThewugDfrsQAiAMDR-MPcdSRQ-xdUerD9bFw&s", tag: "بيئة نادرة" },
+            { title: "الـ Wither المُلغم", desc: "استراتيجية لاستدعاء الـ Wither في منطقة محصورة ومُجهزة بالكامل بكتل ديناميت (TNT) تحت التحكم.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSza5YgQyQRxuI9SxsMYKKr415cF27zfQQZIw&s", tag: "استراتيجية قتال" },
+            { title: "القبو المُشع", desc: "غرفة تخزين عميقة تُستخدم لتخزين المواد ذات الإشعاع العالي (مثل اليورانيوم المعدل) وتتطلب حماية خاصة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSY1PzNW6lr1NKHXln_M7BWalVAQQCZ7rcL3w&s", tag: "تخزين متقدم" },
+            { title: "حلقة الريدستون اللانهائية", desc: "دائرة ريدستون مصممة لتوليد نبضات لا تتوقف، تستخدم لتشغيل الأنظمة الآلية طويلة الأمد.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzuQLdzVwntIIsCZJATwtKHfpVRysuqi9mdQ&s", tag: "ريدستون مُعقد" },
+            { title: "قرية الإند", desc: "نظام بناء يهدف إلى إنشاء قاعدة آمنة ومستدامة في بُعد الإند، مع التركيز على استغلال موارد الكورس.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9yiN-YjjoMmLqiUP5Uqyyx4xNSm8vP0cN6Q&s", tag: "استعمار الإند" },
+            { title: "آلة فرز الغنائم الضخمة", desc: "نظام متقدم يستخدم مئات من القمع والصناديق لفرز جميع أنواع الكتل والعناصر التي يتم جمعها آلياً.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOk8yf7feystuMzCeKEHaJi39xZ9nyWlWO7g&s", tag: "تخزين آلي" },
+            { title: "منظومة الدفاع الليلي", desc: "آلية تستشعر حلول الظلام وتُطلق دفاعات مضادة للكائنات الحية فوراً، تشمل موزعات سهام ونظام قذائف نارية.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSp4XSrlaCCWhuoH5bB7F8eXIl8Gz35zXT44A&s", tag: "دفاع" },
+            { title: "منجم الألماس الأوتوماتيكي", desc: "طريقة حفر آلية تستخدم كتل الـ TNT أو أنظمة الحمم البركانية لكشف أكبر قدر ممكن من خام الألماس.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgx_juZ-BfX9NFwGS6tCkxQFQECJNzR-dbOw&s", tag: "استخلاص موارد" },
+            { title: "حارس النذر (Nether Fortress Guardian)", desc: "كائن مُعدل وراثياً لحماية قلاع النذر من المتطفلين، يتطلب أسلحة سحرية للقضاء عليه.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTp4BXAfj7sXdmxUbnoIyYfXxlYO0L3MYeLaA&s", tag: "تهديد خارق" },
+            { title: "مجمع الخشب واللحم الآلي", desc: "مزرعة مدمجة تقوم بقطع الأشجار تلقائياً وتربية الماشية وذبحها في دورة مستدامة للغذاء والمواد.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQf-y1EfvigJWE7t-BI-_SGvGnbtTxxN5QNNw&s", tag: "استدامة" },
+            { title: "مبنى الهولوجرام", desc: "هيكل مصمم بالكتل الزجاجية والنيون لمحاكاة صورة ثلاثية الأبعاد باستخدام إضاءة متغيرة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDCt-iNOgphhzNk2Lh5crz_rYT2ESzTHblHg&s", tag: "تصميم جمالي" },
+            { title: "الهاوية القاتلة", desc: "منطقة طبيعية عميقة تم تزويدها بآليات لإسقاط الأعداء وقتلهم دون ترك أي غنائم (لأغراض أمنية).", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJSIjR11PoWTaY_jp4GAYoxfg7evfuJti0-Q&s", tag: "فخ مُتقن" },
+            { title: "نظام الزراعة الرأسي", desc: "بناء مزرعة عالية وضيقة تستغل كل طبقة من الأرض لزيادة المحاصيل في مساحة صغيرة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQCp_weewLzIt57lHVYPeDMrlML1qF_AMolNw&s", tag: "زراعة متطورة" },
+            { title: "معبد المحيط العملاق", desc: "قاعدة تحت الماء تم بناؤها بعد تجفيف معبد المحيط باستخدام الرمل والحصى والتحكم بالماء.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWk_iTuJ2Jy9yHzNTRxkHQk373uaRnrRY-Qw&s", tag: "عمارة تحت الماء" },
+            { title: "نفق النذر الآمن", desc: "شبكة أنفاق مُضيئة بالكامل ومُبطنة بالـ Obsidian لضمان عدم ظهور الأشباح أو الكائنات الخطرة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTD_qHr8iVqdVJtBup6hQmWDQYLBIBQmXpJRQ&s", tag: "بنية تحتية" },
+            { title: "الزومبي المحروق (Blaze Zombie)", desc: "كائن يجمع بين سرعة الزومبي وقدرة اللهب، يهاجم ليلاً بأضرار نارية.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJoGN4yjCQUovvkts0WBs_085TBGwFFSNECw&s", tag: "تهديد ليلي" },
+            { title: "البوابة المتغيرة", desc: "بوابة نذر يتم التحكم في وجهتها عبر إشارات ريدستون معقدة لتوجيه اللاعبين لمناطق مختلفة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9OD6lR89H9kLFK0HeYQD4Hc4mqRxfQv3Xcg&s", tag: "ريدستون تحكم" },
+            { title: "محطة الطاقة الشمسية", desc: "مبنى مصمم بالكامل من الألواح الشمسية (Solar Sensors) لتشغيل أنظمة الريدستون عند النهار.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVWSiNu07SqKyUJli2TFgCfFbnPbbeNksB8w&s", tag: "طاقة متجددة" },
+            { title: "منطقة التدريب على الباركور", desc: "مسار حواجز (Obstacle Course) مصمم لزيادة مهارات التنقل والقفز والدقة في الحركة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj7LgFc67oogfH9RLbQHym3j-I0sYnVUqGxQ&s", tag: "تدريب مهارات" },
+            { title: "المصنع الصامت", desc: "مزرعة أو آلية مصممة لتعمل بأقل ضوضاء ممكنة لتجنب جذب الكائنات الحية.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmpGQlRy_zLZr7m-WRRXMExJK1ipRlBc5qBg&s", tag: "كفاءة تشغيل" },
+            { title: "الخادم السحابي (Cloud Server Base)", desc: "قاعدة ضخمة مبنية في السماء (فوق الغيوم) لتكون آمنة من هجمات الكائنات البرية.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXuCwIBFEqXjZFHcJORViNpZX4XGBWugxdJg&s", tag: "أمان جوي" },
+            { title: "منصة إطلاق الأليترا", desc: "نظام منزلق يعتمد على مكابس (Pistons) ومراوح (Fans) لمساعدة اللاعب على الإطلاق بأجنحة الأليترا مباشرة.", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3DzKDVmzUF3nlUOCqucK8yZeXQHgiXueOlA&s", tag: "نقل جوي" },
+            
+            // تم إضافة 22 تعريفًا جديدًا بالإضافة إلى الـ 6 الأصلية لتجاوز الـ 28 تعريفًا (حوالي 28 تعريفًا متوفرًا)
+            // (بقي الزر يعمل بشكل طبيعي وسيخفي نفسه بعد عرض جميع التعريفات)
+        ];
+        
+        // ===============================================
+        // === 3. منطق JavaScript لعرض التعريفات ===
+        // ===============================================
+        const definitionsGrid = document.getElementById('definitionsGrid');
+        const loadMoreButton = document.getElementById('loadMoreButton');
+        const itemsPerLoad = 6; // عدد العناصر التي يتم عرضها في كل مرة
+        let currentIndex = 0;
+
+        /**
+         * وظيفة إنشاء بطاقة التعريف (Definition Card)
+         */
+        function createCardHTML(def) {
+            return `
+                <div class="definition-card">
+                    <div class="card-image-container">
+                        <img src="${def.img}" alt="${def.title}" onerror="this.onerror=null;this.src='https://via.placeholder.com/350x250/1a1a20/ff3366?text=Image+Error'">
+                    </div>
+                    <div class="card-content">
+                        <h3>${def.title}</h3>
+                        <p>${def.desc}</p>
+                        <span class="emphasis">التصنيف: ${def.tag}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * وظيفة تحميل الدفعة التالية من التعريفات
+         */
+        function loadMoreDefinitions() {
+            const nextIndex = currentIndex + itemsPerLoad;
+            const definitionsToLoad = allDefinitions.slice(currentIndex, nextIndex);
+
+            let htmlContent = '';
+            definitionsToLoad.forEach(def => {
+                htmlContent += createCardHTML(def);
+            });
+
+            definitionsGrid.insertAdjacentHTML('beforeend', htmlContent);
+            
+            // جعل العناصر التي تم تحميلها مرئية
+            // (نستخدم setTimeout لضمان تطبيق الأنميشن في حال أردنا إضافة أنميشن ظهور لاحقًا)
+            const newlyLoadedCards = definitionsGrid.querySelectorAll('.definition-card:not(.visible)');
+            newlyLoadedCards.forEach(card => card.classList.add('visible'));
+
+            currentIndex = nextIndex;
+
+            // إخفاء الزر إذا لم يتبق المزيد من العناصر للتحميل
+            if (currentIndex >= allDefinitions.length) {
+                loadMoreButton.style.display = 'none';
+            } else {
+                loadMoreButton.style.display = 'block';
+                const remaining = allDefinitions.length - currentIndex;
+                loadMoreButton.textContent = `المزيد من التعريفات (تحميل ${Math.min(itemsPerLoad, remaining)} عنصر)`;
+            }
+        }
+
+        // تحميل أول 6 عناصر عند تحميل الصفحة
+        window.onload = function() {
+            loadMoreDefinitions();
+            loadMoreButton.addEventListener('click', loadMoreDefinitions);
+        };
+        
+    </script>
+
+</body>
+</html>
